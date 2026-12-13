@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="YUMATRIX - Your Personal Digital Ecosystem">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="YUMATRIX">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <title>YUMATRIX — One Space. Everything.</title>
+
+  <link rel="icon" href="yumatrix-logo.png">
+  <link rel="apple-touch-icon" href="yumatrix-logo.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <section class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <img src="yumatrix-logo.png" alt="YUMATRIX Logo">
+        <div><strong>YUMATRIX</strong><small>One Space. Everything.</small></div>
+      </div>
+      <div class="eyebrow">YOUR PERSONAL DIGITAL ECOSYSTEM</div>
+      <h1 id="authHeading">Welcome back</h1>
+      <p class="auth-description" id="authDescription">Login with your username and 4-digit PIN.</p>
+
+      <form id="loginForm" class="auth-form">
+        <label for="loginUsername">Username</label>
+        <input id="loginUsername" type="text" placeholder="Enter your username" autocomplete="username" required>
+        <label for="loginPin">4-digit PIN</label>
+        <input id="loginPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••" autocomplete="current-password" required>
+        <button class="primary-btn auth-submit" type="submit">Login to YUMATRIX</button>
+        <div class="auth-message" id="loginMessage" aria-live="polite"></div>
+        <button class="auth-switch" type="button" id="showRegister">Create a new family account</button>
+      </form>
+
+      <form id="registerForm" class="auth-form" hidden>
+        <label for="registerUsername">Choose a username</label>
+        <input id="registerUsername" type="text" minlength="3" maxlength="24" placeholder="Create username" autocomplete="username" required>
+        <label for="registerPin">Create 4-digit PIN</label>
+        <input id="registerPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="4 digits" autocomplete="new-password" required>
+        <label for="confirmPin">Confirm 4-digit PIN</label>
+        <input id="confirmPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="Enter PIN again" autocomplete="new-password" required>
+        <button class="primary-btn auth-submit" type="submit">Create Account</button>
+        <div class="auth-message" id="registerMessage" aria-live="polite"></div>
+        <button class="auth-switch" type="button" id="showLogin">Already have an account? Login</button>
+      </form>
+
+      <div class="auth-note">Accounts and data are stored on this device. A 4-digit PIN is for casual privacy, not high-security protection.</div>
+      <div class="auth-credit">Created &amp; Developed by Yuvan Mishra</div>
+    </div>
+  </section>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <img src="yumatrix-logo.png" alt="YUMATRIX Logo">
+        <div>
+          <strong>YUMATRIX</strong>
+          <small>One Space. Everything.</small>
+        </div>
+      </div>
+
+      <div class="nav-label">WORKSPACE</div>
+      <button class="nav-link active" data-page="dashboard">⌂ <span>Dashboard</span></button>
+      <button class="nav-link" data-page="student">🎓 <span>Student Life</span></button>
+      <button class="nav-link" data-page="home">🏠 <span>Home Manager</span></button>
+      <button class="nav-link" data-page="personal">◈ <span>Personal Dashboard</span></button>
+
+      <div class="nav-label">TOOLS</div>
+      <button class="nav-link" data-page="planner">▦ <span>Daily Planner</span></button>
+      <button class="nav-link" data-page="productivity">↗ <span>Productivity</span></button>
+
+      <div class="sidebar-bottom">
+        <div class="creator-label">CREATED & DEVELOPED BY</div>
+        <strong>Yuvan Mishra</strong>
+        <small>Your Personal Digital Ecosystem</small>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Toggle menu">☰</button>
+        <div>
+          <div class="topbar-title" id="topbarTitle">Dashboard</div>
+          <div class="topbar-subtitle">Your space. Your progress.</div>
+        </div>
+        <div class="topbar-right">
+          <span class="status-dot"></span>
+          <span id="currentUserLabel">Personal Workspace</span>
+          <button class="logout-btn" id="logoutButton" type="button">Logout ↗</button>
+        </div>
+      </header>
+
+      <div class="content" id="content">
+        <section class="page active" id="dashboardPage">
+
+          <div class="hero">
+            <div class="hero-content">
+              <div class="eyebrow">YOUR PERSONAL DIGITAL ECOSYSTEM</div>
+              <h1>One space.<br><span>Everything.</span></h1>
+              <p>Welcome to YUMATRIX. Organise your studies, home and everyday life in one place.</p>
+              <div class="hero-credit">Created & Developed by Yuvan Mishra</div>
+            </div>
+
+            <img
+              src="yuvan-photo.jpg"
+              alt="Yuvan Mishra"
+              class="hero-profile-photo"
+              onerror="this.style.display='none'"
+            >
+          </div>
+
+          <div class="quick-overview">
+            <div class="overview-card">
+              <span>📅 TODAY</span>
+              <h2 id="liveDate">Loading...</h2>
+            </div>
+            <div class="overview-card">
+              <span>🕒 CURRENT TIME</span>
+              <h2 id="liveTime">Loading...</h2>
+            </div>
+            <div class="overview-card">
+              <span>⚡ DAILY PROGRESS</span>
+              <h2 id="dailyProgress">0%</h2>
+              <div class="progress-track">
+                <div id="progressBar"></div>
+              </div>
+              <small id="progressDetail">No tasks added for today</small>
+            </div>
+          </div>
+
+          <div class="panel quick-add-panel">
+            <div class="eyebrow">QUICK ACTION</div>
+            <h3>＋ Quick Add Task</h3>
+            <p>Add something to your Daily Planner without leaving the dashboard.</p>
+            <form id="quickAddForm">
+              <div class="form-grid">
+                <input id="quickTaskTitle" type="text" placeholder="What do you need to do?" required>
+                <input id="quickTaskTime" type="text" placeholder="Time or details (optional)">
+                <input id="quickTaskDate" type="date" aria-label="Task date">
+              </div>
+              <button class="primary-btn" type="submit">＋ Add to Planner</button>
+            </form>
+            <div id="quickAddMessage" class="quick-add-message" aria-live="polite"></div>
+          </div>
+
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">YOUR WORKSPACE</div>
+              <h2>Explore your modules</h2>
+            </div>
+          </div>
+
+          <div class="module-grid">
+            <button class="module-card student-card" data-page="student">
+              <div class="module-icon">🎓</div>
+              <h3>Student Life</h3>
+              <p>Homework, notes, timetable, exams and attendance.</p>
+              <span>Explore module →</span>
+            </button>
+            <button class="module-card home-card" data-page="home">
+              <div class="module-icon">🏠</div>
+              <h3>Home Manager</h3>
+              <p>Groceries, expenses and household tasks.</p>
+              <span>Explore module →</span>
+            </button>
+            <button class="module-card personal-card" data-page="personal">
+              <div class="module-icon">◈</div>
+              <h3>Personal Dashboard</h3>
+              <p>Goals, habits and your personal progress.</p>
+              <span>Explore module →</span>
+            </button>
+          </div>
+
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">QUICK OVERVIEW</div>
+              <h2>Your activity</h2>
+            </div>
+          </div>
+          <div class="stats-grid" id="dashboardStats"></div>
+        </section>
+
+        <section class="page" id="studentPage">
+          <div class="page-heading">
+            <div class="eyebrow">LEARN • PLAN • ACHIEVE</div>
+            <h1>Student Life</h1>
+            <p>Everything you need to organise your school life.</p>
+          </div>
+          <div class="tool-grid" id="studentTools"></div>
+          <div id="studentWorkspace"></div>
+        </section>
+
+        <section class="page" id="homePage">
+          <div class="page-heading">
+            <div class="eyebrow">ORGANISE YOUR SPACE</div>
+            <h1>Home Manager</h1>
+            <p>Keep your home tasks and everyday essentials organised.</p>
+          </div>
+          <div class="tool-grid" id="homeTools"></div>
+          <div id="homeWorkspace"></div>
+        </section>
+
+        <section class="page" id="personalPage">
+          <div class="page-heading">
+            <div class="eyebrow">FOCUS ON YOURSELF</div>
+            <h1>Personal Dashboard</h1>
+            <p>Build routines, set goals and track your progress.</p>
+          </div>
+          <div class="tool-grid" id="personalTools"></div>
+          <div id="personalWorkspace"></div>
+        </section>
+
+        <section class="page" id="plannerPage">
+          <div class="page-heading">
+            <div class="eyebrow">MAKE TODAY COUNT</div>
+            <h1>Daily Planner</h1>
+            <p>Plan your day one task at a time.</p>
+          </div>
+          <div id="plannerWorkspace"></div>
+        </section>
+
+        <section class="page" id="productivityPage">
+          <div class="page-heading">
+            <div class="eyebrow">YOUR PROGRESS</div>
+            <h1>Productivity</h1>
+            <p>A simple overview of your activity in YUMATRIX.</p>
+          </div>
+          <div class="stats-grid" id="productivityStats"></div>
+          <div class="panel">
+            <h3>Your progress</h3>
+            <p id="progressMessage">Start adding tasks and goals to see your activity here.</p>
+          </div>
+        </section>
+      </div>
+
+      <footer>
+        <strong>YUMATRIX</strong> — One Space. Everything.<br>
+        Created & Developed by Yuvan Mishra
+      </footer>
+    </main>
+  </div>
+
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <script src="script.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .then(() => console.log("YUMATRIX offline support is ready."))
+          .catch(error => console.error("Offline setup failed:", error));
+      });
+    }
+  </script>
+</body>
+</html>
